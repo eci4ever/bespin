@@ -1,0 +1,32 @@
+{
+  "name": "bespin",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "devEngines": {
+    "packageManager": {
+      "name": "bun",
+      "version": "^1.4.5"
+    }
+  },
+  "scripts": {
+    "dev": "turbo dev",
+    "build": "turbo build",
+    "lint": "oxlint",
+    "format": "bun fmt .",
+    "format:check": "bun fmt --check .",
+    "check": "turbo check",
+    "test": "turbo test",
+    "db:generate": "turbo db:generate",
+    "db:migrate": "turbo db:migrate",
+    "db:push": "turbo db:push",
+    "db:studio": "turbo db:studio"
+  },
+  "devDependencies": {
+    "oxlint": "^1.98.0",
+    "turbo": "^2.11.14",
+    "typescript": "^7.0.2"
+  }
+}

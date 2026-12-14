@@ -1,0 +1,23 @@
+services:
+  db:
+    image: postgres:18-alpine
+    container_name: bespin-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: bespin
+      POSTGRES_PASSWORD: bespin
+      POSTGRES_DB: bespin
+    ports:
+      - '5432:5432'
+    # Postgres 18+: mount di /var/lib/postgresql (bukan .../data) — lihat
+    # https://github.com/docker-library/postgres/issues/37
+    volumes:
+      - bespin-pgdata:/var/lib/postgresql
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U bespin -d bespin']
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  bespin-pgdata:

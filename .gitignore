@@ -1,0 +1,21 @@
+# dependencies
+node_modules/
+
+# builds
+dist/
+.vite/
+
+# tooling caches
+.turbo/
+coverage/
+*.tsbuildinfo
+
+# env — jangan commit secret; .env.example di-commit
+.env
+.env.*
+!.env.example
+
+# misc
+*.log
+.DS_Store
+.zcode/
