@@ -68,41 +68,43 @@ function TodosPage() {
   };
 
   return (
-    <Card className="max-w-xl">
-      <CardHeader>
-        <CardTitle>Todos</CardTitle>
-        <CardDescription>
-          Data sebenar dari Postgres melalui API Hono (RPC type-safe).
-        </CardDescription>
-      </CardHeader>
-      <CardContent className="flex flex-col gap-6">
-        <form onSubmit={handleSubmit} className="flex gap-2">
-          <Input
-            value={title}
-            onChange={(e) => setTitle(e.target.value)}
-            placeholder="Todo baru…"
-            aria-label="Todo baru"
-          />
-          <Button type="submit" disabled={createMutation.isPending || !title.trim()}>
-            Tambah
-          </Button>
-        </form>
-
-        <div className="flex flex-col divide-y">
-          {todos.map((todo) => (
-            <TodoItem
-              key={todo.id}
-              todo={todo}
-              onToggle={(id, completed) => toggleMutation.mutate({ id, completed })}
-              onDelete={(id) => deleteMutation.mutate({ id })}
+    <div className="mx-auto w-full max-w-3xl px-4 py-8">
+      <Card className="max-w-xl">
+        <CardHeader>
+          <CardTitle>Todos</CardTitle>
+          <CardDescription>
+            Data sebenar dari Postgres melalui API Hono (RPC type-safe).
+          </CardDescription>
+        </CardHeader>
+        <CardContent className="flex flex-col gap-6">
+          <form onSubmit={handleSubmit} className="flex gap-2">
+            <Input
+              value={title}
+              onChange={(e) => setTitle(e.target.value)}
+              placeholder="Todo baru…"
+              aria-label="Todo baru"
             />
-          ))}
-        </div>
+            <Button type="submit" disabled={createMutation.isPending || !title.trim()}>
+              Tambah
+            </Button>
+          </form>
 
-        {todos.length === 0 && (
-          <p className="text-sm text-muted-foreground">Tiada todo lagi — tambah satu di atas.</p>
-        )}
-      </CardContent>
-    </Card>
+          <div className="flex flex-col divide-y">
+            {todos.map((todo) => (
+              <TodoItem
+                key={todo.id}
+                todo={todo}
+                onToggle={(id, completed) => toggleMutation.mutate({ id, completed })}
+                onDelete={(id) => deleteMutation.mutate({ id })}
+              />
+            ))}
+          </div>
+
+          {todos.length === 0 && (
+            <p className="text-sm text-muted-foreground">Tiada todo lagi — tambah satu di atas.</p>
+          )}
+        </CardContent>
+      </Card>
+    </div>
   );
 }

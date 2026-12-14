@@ -13,9 +13,9 @@ export const Route = createRootRouteWithContext<RouterContext>()({
 
 function RootLayout() {
   return (
-    <div className="min-h-svh bg-background text-foreground">
+    <div className="flex min-h-svh flex-col bg-background text-foreground">
       <nav className="border-b">
-        <div className="mx-auto flex max-w-3xl items-center gap-6 px-4 py-3">
+        <div className="mx-auto flex w-full max-w-3xl items-center gap-6 px-4 py-3">
           <Link to="/" className="font-semibold tracking-tight">
             Bespin
           </Link>
@@ -27,7 +27,7 @@ function RootLayout() {
           </Link>
         </div>
       </nav>
-      <main className="mx-auto max-w-3xl px-4 py-8">
+      <main className="flex flex-1 flex-col">
         <Outlet />
       </main>
       <TanStackRouterDevtools initialIsOpen={false} />
