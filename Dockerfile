@@ -25,6 +25,8 @@ RUN bunx vite build
 
 # --- final (alpine) ---
 FROM oven/bun:1-alpine
+# Patch pakej OS ke versi berpatch — kurangkan CVE "fixable" untuk lulus scan
+RUN apk upgrade --no-cache
 WORKDIR /app
 
 # Deps runtime sahaja (pure JS)
