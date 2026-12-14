@@ -6,7 +6,10 @@ import { todosRoutes } from './routes/todos';
 
 const app = new Hono();
 
-app.use(cors());
+// CORS_ORIGIN (deploy): senarai origin dipisah koma, cth: https://bespin.nimfi.dev
+// Tiada env (local dev): default hono cors (allow all).
+const corsOrigin = process.env.CORS_ORIGIN;
+app.use(cors(corsOrigin ? { origin: corsOrigin.split(',').map((o) => o.trim()) } : {}));
 
 // Chain semua sub-app supaya AppType merangkumi kesemua route (corak RPC Hono).
 const routes = app.route('/health', health).route('/todos', todosRoutes);
