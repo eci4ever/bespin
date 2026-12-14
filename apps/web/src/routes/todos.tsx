@@ -11,7 +11,7 @@ import { api } from '@/lib/api';
 const todosQueryOptions = {
   queryKey: ['todos'] as const,
   queryFn: async () => {
-    const res = await api.todos.$get();
+    const res = await api.api.todos.$get();
     if (!res.ok) throw new Error('Gagal memuatkan todos');
     return res.json();
   },
@@ -31,7 +31,7 @@ function TodosPage() {
 
   const createMutation = useMutation({
     mutationFn: async (input: { title: string }) => {
-      const res = await api.todos.$post({ json: input });
+      const res = await api.api.todos.$post({ json: input });
       if (!res.ok) throw new Error('Gagal menambah todo');
       return res.json();
     },
@@ -40,7 +40,7 @@ function TodosPage() {
 
   const toggleMutation = useMutation({
     mutationFn: async (input: { id: number; completed: boolean }) => {
-      const res = await api.todos[':id'].$patch({
+      const res = await api.api.todos[':id'].$patch({
         param: { id: String(input.id) },
         json: { completed: input.completed },
       });
@@ -52,7 +52,7 @@ function TodosPage() {
 
   const deleteMutation = useMutation({
     mutationFn: async (input: { id: number }) => {
-      const res = await api.todos[':id'].$delete({ param: { id: String(input.id) } });
+      const res = await api.api.todos[':id'].$delete({ param: { id: String(input.id) } });
       if (!res.ok) throw new Error('Gagal memadam todo');
       return res.json();
     },

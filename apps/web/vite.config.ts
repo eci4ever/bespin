@@ -23,4 +23,10 @@ export default defineConfig({
     setupFiles: ['./vitest-setup.ts'],
     include: ['src/**/*.test.{ts,tsx}'],
   },
+  server: {
+    // dev single-origin: proxy /api ke API lokal
+    proxy: {
+      '/api': 'http://localhost:3000',
+    },
+  },
 });

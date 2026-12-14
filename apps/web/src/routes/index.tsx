@@ -14,7 +14,7 @@ export const Route = createFileRoute('/')({
 const healthQueryOptions = {
   queryKey: ['health'] as const,
   queryFn: async () => {
-    const res = await api.health.$get();
+    const res = await api.api.health.$get();
     return res.ok;
   },
 };
@@ -22,7 +22,7 @@ const healthQueryOptions = {
 const dbHealthQueryOptions = {
   queryKey: ['health', 'db'] as const,
   queryFn: async () => {
-    const res = await api.health.db.$get();
+    const res = await api.api.health.db.$get();
     if (!res.ok) throw new Error('Gagal mendapatkan status DB');
     return res.json();
   },

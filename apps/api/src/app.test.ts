@@ -2,17 +2,17 @@ import { describe, expect, it } from 'bun:test';
 
 import app from './app';
 
-describe('GET /health', () => {
+describe('GET /api/health', () => {
   it('returns 200 dengan payload ok', async () => {
-    const res = await app.request('/health');
+    const res = await app.request('/api/health');
     expect(res.status).toBe(200);
     expect(await res.json()).toEqual({ ok: true });
   });
 });
 
-describe('POST /todos (validasi, bebas DB)', () => {
+describe('POST /api/todos (validasi, bebas DB)', () => {
   const postJson = (body: unknown) =>
-    app.request('/todos', {
+    app.request('/api/todos', {
       method: 'POST',
       headers: new Headers({ 'Content-Type': 'application/json' }),
       body: JSON.stringify(body),
@@ -24,7 +24,7 @@ describe('POST /todos (validasi, bebas DB)', () => {
   });
 
   it('tolak body bukan-JSON dengan 400', async () => {
-    const res = await app.request('/todos', {
+    const res = await app.request('/api/todos', {
       method: 'POST',
       headers: new Headers({ 'Content-Type': 'application/json' }),
       body: 'bukan json',
